@@ -76,12 +76,22 @@ let modules = [
     },
     {
         folder: 'midi',
-        url: 'https://gitlab.com/tposney/midi-qol/raw/v12dnd4/package/midi-qol-v12.4.27.1.zip',
+        manifest: 'https://github.com/tposney/midi-qol/releases/download/latest-v13/module.json',
         ignored: [],
+        monster: [],
+        extraPath: '/midi-qol'
+    },
+    {
+        folder: 'midi14',
+        manifest: 'https://github.com/tposney/midi-qol/releases/download/latest-dnd6/module.json',
+        ignored: ['activeeffects'],
         monster: [],
         extraPath: '/midi-qol'
     }
 ];
+async function getManifestUrl(manifest) {
+    return JSON.parse(await download(manifest)).download;
+}
 async function getV14Url() {
     let releases = JSON.parse(await download('https://api.github.com/repos/chrisk123999/chris-premades/releases'));
     let release = releases.find(i => !i.draft && Number(i.tag_name.split('.')[0]) >= 2);
@@ -123,11 +133,11 @@ export async function updateItems() {
         }
     ]};
     let monsterData = {items: []};
-    console.log('Updating CPR, GPS, MISC (v13/v14), and Midi automations...');
+    console.log('Updating CPR, GPS, MISC, and Midi (v13/v14) automations...');
     try {
         await Promise.all(modules.map(async module => {
             let folderName = './files/' + module.folder;
-            await download(module.url ?? await getV14Url(), folderName, {extract: true});
+            await download(module.url ?? (module.manifest ? await getManifestUrl(module.manifest) : await getV14Url()), folderName, {extract: true});
             let packPath = module.extraPath ? folderName + module.extraPath + '/packs/' : folderName + '/packs/';
             let packFolders = fs.readdirSync(packPath).filter(i => !module.ignored.includes(i));
             await Promise.all(packFolders.map(async folder => {

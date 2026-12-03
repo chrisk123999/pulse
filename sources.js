@@ -13,9 +13,11 @@ let versionLabels = {
     gps: 'v13',
     gps14: 'v14',
     misc: 'v13',
-    misc14: 'v14'
+    misc14: 'v14',
+    midi: 'v13',
+    midi14: 'v14 Beta'
 };
-let rulesSources = ['cpr', 'gps', 'misc'];
+let rulesSources = ['cpr', 'gps', 'misc', 'midi'];
 function groupVersions(results) {
     let groups = new Map();
     for (let {item} of results) {
