@@ -5,7 +5,8 @@ let sourceNames = {
     misc: 'Midi Item Showcase',
     ddbi: 'D&D Beyond Importer',
     piss: 'Items & Scripts Showcase',
-    midi: 'Midi-Qol Sample Items'
+    midi: 'Midi-Qol Sample Items',
+    mmm: 'Moto\'s Meticulous Machinations'
 };
 let versionLabels = {
     cpr: 'v13',
@@ -15,9 +16,11 @@ let versionLabels = {
     misc: 'v13',
     misc14: 'v14',
     midi: 'v13',
-    midi14: 'v14 Beta'
+    midi14: 'v14 Beta',
+    mmm: 'v13'
 };
-let rulesSources = ['cpr', 'gps', 'misc', 'midi'];
+let rulesSources = ['cpr', 'gps', 'misc', 'midi', 'mmm'];
+
 function groupVersions(results) {
     let groups = new Map();
     for (let {item} of results) {

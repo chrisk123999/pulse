@@ -18,6 +18,14 @@ let miscPacks = {
         'misc-monster-features-2024'
     ]
 };
+let mmmPacks = {
+    ignored: [
+        'machinations-companions'
+    ],
+    monster: [
+        'machinations-monster-bits'
+    ]
+};
 let modules = [
     {
         folder: 'cpr',
@@ -87,6 +95,12 @@ let modules = [
         ignored: ['activeeffects'],
         monster: [],
         extraPath: '/midi-qol'
+    },
+    {
+        folder: 'mmm',
+        url: 'https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/latest/download/module.zip',
+        ...mmmPacks,
+        extraPath: '/motos-meticulous-machinations'
     }
 ];
 async function getManifestUrl(manifest) {
@@ -133,7 +147,7 @@ export async function updateItems() {
         }
     ]};
     let monsterData = {items: []};
-    console.log('Updating CPR, GPS, MISC, and Midi (v13/v14) automations...');
+    console.log('Updating CPR, GPS, MISC, Midi, and MMM (v13/v14) automations...');
     try {
         await Promise.all(modules.map(async module => {
             let folderName = './files/' + module.folder;

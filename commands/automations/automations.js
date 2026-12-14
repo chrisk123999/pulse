@@ -15,7 +15,7 @@ let fuse = new Fuse(items, options);
 module.exports = {
     'data': new SlashCommandBuilder()
         .setName('automations')
-        .setDescription('Find an automation from CPR, GPS, MISC, DDBI, RR, and PISS.')
+        .setDescription('Find an automation from CPR, GPS, MISC, MMM, DDBI, RR, and PISS.')
         .addStringOption(option =>
             option.setName('name')
                 .setDescription('The name of the item.')
